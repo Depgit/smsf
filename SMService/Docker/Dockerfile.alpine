@@ -1,0 +1,9 @@
+FROM ngc_base_os:ver_5.4.2
+LABEL maintainer="Capgemini"
+USER root
+COPY app/bin /app/bin
+WORKDIR /app/bin/
+RUN chmod +x SMService
+USER ngcuser
+WORKDIR /app/bin/
+CMD ["./SMService"]

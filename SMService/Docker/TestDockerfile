@@ -1,0 +1,9 @@
+FROM ubuntu:22.04
+MAINTAINER Capgemini
+ADD temp/*.sh /app/bin/
+ADD temp/*.test /app/bin/
+ARG COUCHDB_IP
+ENV COUCHDB_IP=$COUCHDB_IP
+WORKDIR /
+CMD ["/bin/bash", "/app/bin/StartGoTestUEAuthentication.sh"]
+

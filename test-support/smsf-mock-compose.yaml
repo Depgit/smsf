@@ -1,0 +1,23 @@
+services:
+  smsf-mock-peers:
+    build:
+      context: ../smsf/test-support/mock-peers
+    networks:
+      vingc_net:
+        aliases:
+          - smsf-mock-peers
+
+  service-enterprise1-slice1-smsf.ns-enterprise1.svc.cluster.local:
+    image: ${SMSF_IMAGE:-smsf:realtest-nfcmfix}
+    depends_on:
+      - smsf-mock-peers
+    ports:
+      - "18080:8080"
+      - "18081:8081"
+    environment:
+      NFCM_NF_CFG_ADDRESS: "smsf-mock-peers:8080"
+      NFCM_CFG_ADDRESS: "smsf-mock-peers:8080"
+      EXCLUDE_NRF_NSSF: "NO"
+      OAUTH2_SUPPORT: "NO"
+    networks:
+      - vingc_net

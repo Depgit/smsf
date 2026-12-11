@@ -1,0 +1,7 @@
+FROM arm64v8/centos:7
+MAINTAINER Capgemini
+ADD app/bin /app/bin
+WORKDIR /app/bin/
+RUN chmod +x SMService
+CMD ./SMService
+
